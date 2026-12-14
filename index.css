@@ -1,0 +1,113 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --bg-canvas: #FAF8F5;
+    --bg-card: #FFFFFF;
+    --bg-subtle: #F2EFE9;
+    --border-hairline: #E6E2D8;
+    --text-primary: #1C1C1A;
+    --text-secondary: #66645E;
+    --accent-sage: #1E3F35;
+    --accent-terracotta: #D96B43;
+  }
+
+  .dark {
+    --bg-canvas: #141716;
+    --bg-card: #1C201E;
+    --bg-subtle: #242927;
+    --border-hairline: #2E3431;
+    --text-primary: #F3F1EC;
+    --text-secondary: #A6A39B;
+    --accent-sage: #2A584A;
+    --accent-terracotta: #E47E58;
+  }
+
+  html {
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    transition: background-color 200ms cubic-bezier(0.16, 1, 0.3, 1),
+      color 200ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+}
+
+.font-display {
+  font-family: 'Fraunces', Georgia, serif;
+}
+
+.font-mono-tabular {
+  font-family: 'JetBrains Mono', monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.shadow-editorial {
+  box-shadow: 0 1px 2px rgba(28, 28, 26, 0.04), 0 8px 24px -12px rgba(30, 63, 53, 0.12);
+}
+
+.dark .shadow-editorial {
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.25), 0 10px 28px -12px rgba(0, 0, 0, 0.45);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+html.font-size-small {
+  font-size: 14.5px;
+}
+
+html.font-size-medium {
+  font-size: 16px;
+}
+
+html.font-size-large {
+  font-size: 17.75px;
+}
+
+html.reduce-motion *,
+html.reduce-motion *::before,
+html.reduce-motion *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}
+
+html.high-contrast {
+  --border-hairline: #1C1C1A;
+  --text-secondary: #2B2B28;
+}
+
+html.dark.high-contrast {
+  --border-hairline: #D4CFC4;
+  --text-secondary: #E4E1D9;
+}
+
+html.high-contrast body {
+  letter-spacing: 0.01em;
+}
+
+html.high-contrast button:focus-visible,
+html.high-contrast a:focus-visible,
+html.high-contrast input:focus-visible,
+html.high-contrast select:focus-visible,
+html.high-contrast textarea:focus-visible {
+  outline: 2.5px solid #D96B43;
+  outline-offset: 2px;
+}

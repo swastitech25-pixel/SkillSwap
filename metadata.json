@@ -1,0 +1,8 @@
+{
+  "name": "SkillSwap",
+  "description": "A peer-to-peer student skill exchange platform powered by virtual time credits, interactive scheduling, and persistent PostgreSQL storage.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
